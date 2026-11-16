@@ -15,7 +15,6 @@ const navigation = [
   { label: "Photo Gallery", to: "/gallery" },
   { label: "Discover St. Croix", to: "/discover-st-croix" },
   { label: "Guest Policies", to: "/guest-policies" },
-  { label: "Reviews", to: "/#reviews" },
 ];
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
@@ -52,6 +51,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             {navigation.map((item) => (
               <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}<ArrowRight aria-hidden="true" /></Link>
             ))}
+            <Link to="/" hash="reviews" onClick={() => setMenuOpen(false)}>Reviews<ArrowRight aria-hidden="true" /></Link>
             <Link to="/villa" hash="amenities" onClick={() => setMenuOpen(false)}>Amenities<ArrowRight aria-hidden="true" /></Link>
             <Link to="/stay" hash="availability" onClick={() => setMenuOpen(false)}>Book Now<ArrowRight aria-hidden="true" /></Link>
             <a href={BEDS24_GUEST_RESERVATION_URL} target="_blank" rel="noreferrer">My Reservation<ArrowRight aria-hidden="true" /></a>

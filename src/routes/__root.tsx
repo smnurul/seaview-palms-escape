@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Seaview Palms | Villa Madeleine, St. Croix" },
       { name: "description", content: "Discover Seaview Palms, a private pool villa with two king suites on St. Croix's East End." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "CoolDigz, LLC" },
       { property: "og:title", content: "Seaview Palms | Villa Madeleine, St. Croix" },
       { property: "og:description", content: "Discover Seaview Palms, a private pool villa with two king suites on St. Croix's East End." },
       { property: "og:type", content: "website" },
