@@ -150,5 +150,5 @@ export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string;
 }
 
 export function BookingCalendar() {
-  return <div className="booking-calendar"><div className="beds24-calendar" data-propid="226844" aria-label="Live Seaview Palms availability calendar" /><script async src="https://media.xmlcal.com/widget/1.00/js/bookWidget.min.js" /></div>;
+  return <div className="booking-calendar"><div className="beds24-calendar" aria-label="Live Seaview Palms availability calendar" /><div className="beds24-calendar__month" /><script async src="https://media.xmlcal.com/widget/1.00/js/bookWidget.min.js" /></div>;
 }
