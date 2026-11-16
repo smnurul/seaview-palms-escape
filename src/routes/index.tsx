@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BedDouble, CookingPot, Star, Utensils, Waves } from "lucide-react";
+import { BedDouble, CookingPot, Utensils, Waves } from "lucide-react";
 
 import { BookingBanner, BookingSearch, SectionHeading, SiteFooter, SiteHeader } from "@/components/seaview-site";
 import heroImage from "@/assets/36-web-or-mls-CD Home Real Estate Media_Atlanta Georgia_St Croix-36.webp.asset.json";
@@ -63,7 +63,7 @@ function HomePage() {
         <div className="discover-band__copy"><span className="eyebrow">Island time starts here</span><h2>Discover St. Croix</h2><p>Quiet coves, rich history, and the unmistakable warmth of island life await just beyond your door.</p><Link className="text-link-button" to="/discover-st-croix">Discover St. Croix <span aria-hidden="true">→</span></Link></div>
       </section>
       <section className="reviews page-wrap" id="reviews">
-        <SectionHeading eyebrow="Shared with love" title="Kind Words from Our Guests"><Star className="review-heading-star" aria-hidden="true" /></SectionHeading>
+        <SectionHeading eyebrow="Shared with love" title="Kind Words from Our Guests" />
         <div className="reviews__grid">{reviews.map((review) => <article className="review-card" key={review.name}><div className="review-card__rating" aria-label={`${review.rating} guest rating`}>★★★★★ <span>{review.rating}</span></div><blockquote>“{review.quote}”</blockquote><div className="review-card__byline"><strong>{review.name}</strong><span>{review.platform} · {review.date}</span></div></article>)}</div>
       </section>
     </main>

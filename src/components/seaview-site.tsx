@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, CalendarDays, Check, Instagram, Mail, Menu, Users, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Instagram, Mail, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -147,10 +147,6 @@ export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title
 
 export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return <div className="section-heading">{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2>{children && <p>{children}</p>}</div>;
-}
-
-export function FeatureArrowLink({ to, children }: { to: "/stay" | "/villa" | "/gallery" | "/discover-st-croix" | "/guest-policies"; children: ReactNode }) {
-  return <Button asChild variant="outline" className="button-teal-outline"><Link to={to}>{children}<ArrowRight aria-hidden="true" /></Link></Button>;
 }
 
 export function BookingCalendar() {
