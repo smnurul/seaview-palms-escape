@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return <>
-    <section className="hero" style={{ backgroundImage: `url(${heroImage.url})` }}>
+    <section className="hero" style={{ backgroundImage: `url("${heroImage.url}")` }}>
       <SiteHeader overlay />
       <div className="hero__content">
         <img className="hero__mark" src={logo.url} alt="Seaview Palms at Villa Madeleine" />
@@ -59,7 +59,7 @@ function HomePage() {
         <p className="retreat__copy">Designed for up to four guests, Seaview Palms features two spacious king bedroom suites, each with a private en-suite bathroom, a fully equipped kitchen, and bright, open living spaces. Step outside to your private outdoor living space, complete with a secluded pool, gas grill, outdoor dining, and comfortable lounge seating. Whether you’re enjoying a leisurely breakfast by the pool or unwinding after a day exploring St. Croix, Seaview Palms offers the comfort and privacy to enjoy the island at your own pace.</p>
       </section>
       <section className="photo-strip page-wrap" aria-label="A closer look at the villa"><img src={bedroomImage.url} alt="One of the king bedroom suites" /><img src={livingDetailImage.url} alt="Comfortable shared living space" /><img src={bedroomDetailImage.url} alt="Airy second bedroom suite" /></section>
-      <section className="discover-band" style={{ backgroundImage: `url(${bayImage.url})` }}>
+      <section className="discover-band" style={{ backgroundImage: `url("${bayImage.url}")` }}>
         <div className="discover-band__copy"><span className="eyebrow">Island time starts here</span><h2>Discover St. Croix</h2><p>Quiet coves, rich history, and the unmistakable warmth of island life await just beyond your door.</p><Link className="text-link-button" to="/discover-st-croix">Explore the island <span aria-hidden="true">→</span></Link></div>
       </section>
       <section className="reviews page-wrap" id="reviews">

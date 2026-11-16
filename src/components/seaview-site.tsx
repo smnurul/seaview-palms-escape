@@ -40,7 +40,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       </header>
       {menuOpen && (
         <div className="site-menu" role="dialog" aria-modal="true" aria-label="Site menu">
-          <div className="site-menu__image" style={{ backgroundImage: `url(${bayImage.url})` }} />
+          <div className="site-menu__image" style={{ backgroundImage: `url("${bayImage.url}")` }} />
           <div className="site-menu__veil" />
           <div className="site-menu__top">
             <Link to="/" onClick={() => setMenuOpen(false)} aria-label="Seaview Palms home">
