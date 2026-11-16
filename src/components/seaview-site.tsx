@@ -52,8 +52,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}<ArrowRight aria-hidden="true" /></Link>
             ))}
             <Link to="/" hash="reviews" onClick={() => setMenuOpen(false)}>Reviews<ArrowRight aria-hidden="true" /></Link>
-            <Link to="/villa" hash="amenities" onClick={() => setMenuOpen(false)}>Amenities<ArrowRight aria-hidden="true" /></Link>
-            <Link to="/stay" hash="availability" onClick={() => setMenuOpen(false)}>Book Now<ArrowRight aria-hidden="true" /></Link>
+            <a href="/villa#amenities" onClick={() => setMenuOpen(false)}>Amenities<ArrowRight aria-hidden="true" /></a>
+            <a href="/stay#availability" onClick={() => setMenuOpen(false)}>Book Now<ArrowRight aria-hidden="true" /></a>
             <a href={BEDS24_GUEST_RESERVATION_URL} target="_blank" rel="noreferrer">My Reservation<ArrowRight aria-hidden="true" /></a>
           </nav>
           <p className="site-menu__caption">Villa Madeleine · St. Croix, U.S. Virgin Islands</p>
@@ -150,5 +150,5 @@ export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string;
 }
 
 export function BookingCalendar() {
-  return <div className="booking-calendar"><iframe title="Seaview Palms live availability calendar" src="https://beds24.com/booking.php?propid=226844&amp;numdisplayed=2&amp;numnight=5&amp;numadult=2" loading="lazy" /></div>;
+  return <div className="booking-calendar"><div className="beds24-calendar" data-propid="226844" aria-label="Live Seaview Palms availability calendar" /><script async src="https://media.xmlcal.com/widget/1.00/js/bookWidget.min.js" /></div>;
 }
