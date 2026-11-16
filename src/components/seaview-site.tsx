@@ -138,7 +138,7 @@ export function BookingSearch({ compact = false }: { compact?: boolean }) {
 }
 
 export function BookingBanner() {
-  return <section className="booking-banner"><div className="booking-banner__copy"><span className="eyebrow">A better way to stay</span><h2>Book direct. Make more of your stay.</h2><p>Best price guaranteed, with no third-party booking fees.</p></div><Button asChild variant="outline" className="booking-banner__button"><Link to="/stay">Book Your Stay<ArrowRight aria-hidden="true" /></Link></Button></section>;
+  return <section className="booking-banner"><div className="booking-banner__copy"><span className="eyebrow">A better way to stay</span><h2>Book Direct &amp; Save</h2><p>Best price guaranteed, with no third-party booking fees.</p></div><Button asChild variant="outline" className="booking-banner__button"><Link to="/stay">Book Your Stay<ArrowRight aria-hidden="true" /></Link></Button></section>;
 }
 
 export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {

@@ -60,7 +60,7 @@ function HomePage() {
       </section>
       <section className="photo-strip page-wrap" aria-label="A closer look at the villa"><img src={bedroomImage.url} alt="One of the king bedroom suites" /><img src={livingDetailImage.url} alt="Comfortable shared living space" /><img src={bedroomDetailImage.url} alt="Airy second bedroom suite" /></section>
       <section className="discover-band" style={{ backgroundImage: `url("${bayImage.url}")` }}>
-        <div className="discover-band__copy"><span className="eyebrow">Island time starts here</span><h2>Discover St. Croix</h2><p>Quiet coves, rich history, and the unmistakable warmth of island life await just beyond your door.</p><Link className="text-link-button" to="/discover-st-croix">Explore the island <span aria-hidden="true">→</span></Link></div>
+        <div className="discover-band__copy"><span className="eyebrow">Island time starts here</span><h2>Discover St. Croix</h2><p>Quiet coves, rich history, and the unmistakable warmth of island life await just beyond your door.</p><Link className="text-link-button" to="/discover-st-croix">Discover St. Croix <span aria-hidden="true">→</span></Link></div>
       </section>
       <section className="reviews page-wrap" id="reviews">
         <SectionHeading eyebrow="Shared with love" title="Kind Words from Our Guests"><Star className="review-heading-star" aria-hidden="true" /></SectionHeading>
