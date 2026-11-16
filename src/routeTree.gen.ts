@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiscoverStCroixRouteImport } from './routes/discover-st-croix'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GuestPoliciesRouteImport } from './routes/guest-policies'
+import { Route as StayRouteImport } from './routes/stay'
+import { Route as VillaRouteImport } from './routes/villa'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiscoverStCroixRoute = DiscoverStCroixRouteImport.update({
+  id: '/discover-st-croix',
+  path: '/discover-st-croix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestPoliciesRoute = GuestPoliciesRouteImport.update({
+  id: '/guest-policies',
+  path: '/guest-policies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StayRoute = StayRouteImport.update({
+  id: '/stay',
+  path: '/stay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VillaRoute = VillaRouteImport.update({
+  id: '/villa',
+  path: '/villa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/discover-st-croix': typeof DiscoverStCroixRoute
+  '/gallery': typeof GalleryRoute
+  '/guest-policies': typeof GuestPoliciesRoute
+  '/stay': typeof StayRoute
+  '/villa': typeof VillaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/discover-st-croix': typeof DiscoverStCroixRoute
+  '/gallery': typeof GalleryRoute
+  '/guest-policies': typeof GuestPoliciesRoute
+  '/stay': typeof StayRoute
+  '/villa': typeof VillaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/discover-st-croix': typeof DiscoverStCroixRoute
+  '/gallery': typeof GalleryRoute
+  '/guest-policies': typeof GuestPoliciesRoute
+  '/stay': typeof StayRoute
+  '/villa': typeof VillaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/discover-st-croix'
+    | '/gallery'
+    | '/guest-policies'
+    | '/stay'
+    | '/villa'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/discover-st-croix'
+    | '/gallery'
+    | '/guest-policies'
+    | '/stay'
+    | '/villa'
+  id:
+    | '__root__'
+    | '/'
+    | '/discover-st-croix'
+    | '/gallery'
+    | '/guest-policies'
+    | '/stay'
+    | '/villa'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiscoverStCroixRoute: typeof DiscoverStCroixRoute
+  GalleryRoute: typeof GalleryRoute
+  GuestPoliciesRoute: typeof GuestPoliciesRoute
+  StayRoute: typeof StayRoute
+  VillaRoute: typeof VillaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/discover-st-croix': {
+      id: '/discover-st-croix'
+      path: '/discover-st-croix'
+      fullPath: '/discover-st-croix'
+      preLoaderRoute: typeof DiscoverStCroixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guest-policies': {
+      id: '/guest-policies'
+      path: '/guest-policies'
+      fullPath: '/guest-policies'
+      preLoaderRoute: typeof GuestPoliciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stay': {
+      id: '/stay'
+      path: '/stay'
+      fullPath: '/stay'
+      preLoaderRoute: typeof StayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/villa': {
+      id: '/villa'
+      path: '/villa'
+      fullPath: '/villa'
+      preLoaderRoute: typeof VillaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiscoverStCroixRoute: DiscoverStCroixRoute,
+  GalleryRoute: GalleryRoute,
+  GuestPoliciesRoute: GuestPoliciesRoute,
+  StayRoute: StayRoute,
+  VillaRoute: VillaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
