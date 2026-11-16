@@ -3,6 +3,7 @@ import { BedDouble, CookingPot, Star, Utensils, Waves } from "lucide-react";
 
 import { BookingBanner, BookingSearch, SectionHeading, SiteFooter, SiteHeader } from "@/components/seaview-site";
 import heroImage from "@/assets/36-web-or-mls-CD Home Real Estate Media_Atlanta Georgia_St Croix-36.webp.asset.json";
+import logo from "@/assets/Seaview_Palms_Circular_Transparent_Logo.webp.asset.json";
 import welcomeImage from "@/assets/8-web-or-mls-CD Home Real Estate Media_Atlanta Georgia_St Croix-8.webp.asset.json";
 import outdoorImage from "@/assets/33-web-or-mls-CD Home Real Estate Media_Atlanta Georgia_St Croix-33.webp.asset.json";
 import livingImage from "@/assets/40-web-or-mls-CD Home Real Estate Media_Atlanta Georgia_St Croix-40.webp.asset.json";
@@ -34,6 +35,7 @@ function HomePage() {
     <section className="hero" style={{ backgroundImage: `url(${heroImage.url})` }}>
       <SiteHeader overlay />
       <div className="hero__content">
+        <img className="hero__mark" src={logo.url} alt="Seaview Palms at Villa Madeleine" />
         <h1>Seaview Palms</h1>
         <p className="hero__tagline">Discover St. Croix. Come home to Seaview Palms.</p>
         <BookingSearch compact />
