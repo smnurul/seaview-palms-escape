@@ -191,7 +191,7 @@
 .site-menu__top img { width: 5rem; height: 5rem; border-radius: 50%; }
 .site-menu__close { color: var(--warm-white); }
 .site-menu__nav { width: min(100% - 3rem, 52rem); margin: auto; display: grid; }
-.site-menu__nav a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid color-mix(in oklab, var(--warm-white) 38%, transparent); color: inherit; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.25rem); text-decoration: none; }
+.site-menu__nav a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid color-mix(in oklab, var(--warm-white) 38%, transparent); color: var(--warm-white); font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.25rem); text-decoration: none; }
 .site-menu__nav a svg { width: 1.25rem; flex: 0 0 auto; }
 .site-menu__caption { width: min(100% - 3rem, 84rem); margin: 1rem auto 2.25rem; color: var(--warm-white); font-size: .8rem; }
 .site-footer { background: var(--seaview-teal); color: var(--warm-white); padding: 4.5rem max(1.5rem, calc((100vw - 76rem) / 2)) 1.5rem; }
@@ -369,6 +369,10 @@
   .booking-calendar, .booking-calendar iframe { width: calc(100% - 2rem); min-height: 47rem; }
   .booking-calendar { margin-inline: auto; }
   .cancellation-note { width: calc(100% - 2rem); }
+}
+
+@media (max-width: 800px) {
+  .hero { background-position: 65% center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
