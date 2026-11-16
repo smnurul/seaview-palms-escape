@@ -29,11 +29,17 @@ export function normalizeGuestCount(value: number): number {
   return Math.max(1, Math.min(MAX_GUEST_COUNT, Math.floor(value)));
 }
 
-export function createBeds24BookingUrl(checkIn: string, checkOut: string, guestCount: number): string {
+export function createBeds24BookingUrl(
+  checkIn: string,
+  checkOut: string,
+  guestCount: number,
+): string {
   const normalizedCheckout = checkoutDateForMinimumStay(checkIn, checkOut);
   const nights = Math.max(
     MINIMUM_STAY_NIGHTS,
-    Math.round((parseDate(normalizedCheckout).getTime() - parseDate(checkIn).getTime()) / 86_400_000),
+    Math.round(
+      (parseDate(normalizedCheckout).getTime() - parseDate(checkIn).getTime()) / 86_400_000,
+    ),
   );
   const url = new URL(BEDS24_BOOKING_URL);
   url.searchParams.set("propid", BEDS24_PROPERTY_ID);

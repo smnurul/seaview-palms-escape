@@ -24,19 +24,66 @@ import image47 from "@/assets/47-web-or-mls-CD Home Real Estate Media_Atlanta Ge
 import image48 from "@/assets/48-web-or-mls-CD Home Real Estate Media_Atlanta Georgia_St Croix-48.webp.asset.json";
 
 const gallery = [
-  [image36.url, "The private pool and terrace"], [image05.url, "An aerial view over Villa Madeleine"], [image06.url, "The Villa Madeleine community from above"], [image08.url, "Villa Madeleine nestled among tropical gardens"], [image10.url, "A lush garden path through the community"], [image16.url, "Villa Madeleine gardens and walkways"], [image17.url, "Welcoming villa entrance"], [image20.url, "Bright private en-suite bathroom"], [image23.url, "King bedroom suite"], [image25.url, "The poolside king suite"], [image26.url, "Four-poster king bedroom"], [image28.url, "Spacious bedroom with garden views"], [image31.url, "Fresh, bright bathroom"], [image33.url, "Outdoor poolside dining"], [image35.url, "A sunlit private pool"], [image39.url, "The fully equipped kitchen"], [image40.url, "Living and dining area"], [image41.url, "A bright and spacious great room"], [image44.url, "Open-plan living space"], [image47.url, "Laundry conveniently located in a suite"], [image48.url, "Tropical community entrance"],
+  [image36.url, "The private pool and terrace"],
+  [image05.url, "An aerial view over Villa Madeleine"],
+  [image06.url, "The Villa Madeleine community from above"],
+  [image08.url, "Villa Madeleine nestled among tropical gardens"],
+  [image10.url, "A lush garden path through the community"],
+  [image16.url, "Villa Madeleine gardens and walkways"],
+  [image17.url, "Welcoming villa entrance"],
+  [image20.url, "Bright private en-suite bathroom"],
+  [image23.url, "King bedroom suite"],
+  [image25.url, "The poolside king suite"],
+  [image26.url, "Four-poster king bedroom"],
+  [image28.url, "Spacious bedroom with garden views"],
+  [image31.url, "Fresh, bright bathroom"],
+  [image33.url, "Outdoor poolside dining"],
+  [image35.url, "A sunlit private pool"],
+  [image39.url, "The fully equipped kitchen"],
+  [image40.url, "Living and dining area"],
+  [image41.url, "A bright and spacious great room"],
+  [image44.url, "Open-plan living space"],
+  [image47.url, "Laundry conveniently located in a suite"],
+  [image48.url, "Tropical community entrance"],
 ];
 
 export const Route = createFileRoute("/gallery")({
-  head: () => ({ meta: [
-    { title: "Photo Gallery | Seaview Palms, St. Croix" },
-    { name: "description", content: "Browse the private pool, two king suites, garden setting, and living spaces at Seaview Palms on St. Croix." },
-    { property: "og:title", content: "Photo Gallery | Seaview Palms, St. Croix" },
-    { property: "og:description", content: "Browse the private pool, two king suites, garden setting, and living spaces at Seaview Palms on St. Croix." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }), component: GalleryPage,
+  head: () => ({
+    meta: [
+      { title: "Photo Gallery | Seaview Palms, St. Croix" },
+      {
+        name: "description",
+        content:
+          "Browse the private pool, two king suites, garden setting, and living spaces at Seaview Palms on St. Croix.",
+      },
+      { property: "og:title", content: "Photo Gallery | Seaview Palms, St. Croix" },
+      {
+        property: "og:description",
+        content:
+          "Browse the private pool, two king suites, garden setting, and living spaces at Seaview Palms on St. Croix.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: GalleryPage,
 });
 
 function GalleryPage() {
-  return <SiteLayout><PageIntro eyebrow="Take a look around" title="Photo Gallery"><span>A closer look at Seaview Palms, Villa Madeleine, and your St. Croix stay.</span></PageIntro><section className="gallery-grid page-wrap" aria-label="Seaview Palms photo gallery">{gallery.map(([src, alt]) => <figure key={src}><img src={src} alt={alt} loading="lazy" /><figcaption>{alt}</figcaption></figure>)}</section><BookingBanner /></SiteLayout>;
+  return (
+    <SiteLayout>
+      <PageIntro eyebrow="Take a look around" title="Photo Gallery">
+        <span>A closer look at Seaview Palms, Villa Madeleine, and your St. Croix stay.</span>
+      </PageIntro>
+      <section className="gallery-grid page-wrap" aria-label="Seaview Palms photo gallery">
+        {gallery.map(([src, alt]) => (
+          <figure key={src}>
+            <img src={src} alt={alt} loading="lazy" />
+            <figcaption>{alt}</figcaption>
+          </figure>
+        ))}
+      </section>
+      <BookingBanner />
+    </SiteLayout>
+  );
 }
