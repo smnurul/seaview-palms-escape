@@ -35,6 +35,14 @@ type Beds24WidgetOptions = {
   widgetLang: string;
   width: string;
   formAction: string;
+  availableColor: string;
+  availableBackgroundColor: string;
+  pastColor: string;
+  pastBackgroundColor: string;
+  unavailableColor: string;
+  unavailableBackgroundColor: string;
+  requestColor: string;
+  requestBackgroundColor: string;
 };
 
 type Beds24JQuery = ((selector: string) => {
@@ -349,18 +357,27 @@ export function BookingCalendar() {
         if (!widget?.bookWidget) throw new Error("The booking calendar could not be initialized.");
 
         const styles = getComputedStyle(document.documentElement);
+        const token = (name: string) => styles.getPropertyValue(name).trim();
         widget.bookWidget({
           widgettype: "AvailabilityCalendar",
           widgetType: "AvailabilityCalendar",
           propid: "226844",
-          backgroundColor: styles.getPropertyValue("--warm-white").trim(),
-          borderColor: styles.getPropertyValue("--border").trim(),
+          backgroundColor: token("--warm-white"),
+          borderColor: token("--border"),
           boxShadow: false,
           defaultNumNight: "5",
           numMonth: "2",
           widgetLang: "en",
           width: "100%",
           formAction: "https://beds24.com/booking.php",
+          availableColor: token("--charcoal"),
+          availableBackgroundColor: token("--sea-glass"),
+          pastColor: token("--muted-foreground"),
+          pastBackgroundColor: token("--blue-gray"),
+          unavailableColor: token("--muted-foreground"),
+          unavailableBackgroundColor: token("--blue-gray"),
+          requestColor: token("--charcoal"),
+          requestBackgroundColor: token("--muted-coral"),
         });
       })
       .catch(() => {
