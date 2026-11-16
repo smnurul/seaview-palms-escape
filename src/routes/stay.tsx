@@ -49,9 +49,8 @@ function StayPage() {
           <p>
             Full payment is due at the time of booking to confirm your reservation. Cancellations
             made at least 60 days before check-in are eligible for a full refund. Cancellations made
-            less than 60 days before check-in are nonrefundable. Eligible cancellation requests
-            must be received by 11:59 p.m. Eastern Time (ET) on the last eligible day. Please
-            review our{" "}
+            less than 60 days before check-in are nonrefundable. Eligible cancellation requests must
+            be received by 11:59 p.m. Eastern Time (ET) on the last eligible day. Please review our{" "}
             <Link to="/guest-policies">Guest Policies</Link> before completing your reservation.
             Travel insurance is recommended.
           </p>
