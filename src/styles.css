@@ -768,10 +768,41 @@
   align-items: center;
   gap: 3rem;
 }
-.location iframe {
+.location__map {
+  position: relative;
+  min-height: 28rem;
+}
+.location__map iframe {
+  display: block;
   width: 100%;
-  min-height: 25rem;
+  height: 28rem;
   border: 0;
+}
+.location__marker {
+  position: absolute;
+  top: 53%;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--seaview-teal);
+  background: var(--warm-white);
+  color: var(--seaview-teal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px color-mix(in oklab, var(--charcoal) 18%, transparent);
+}
+.location__marker svg {
+  width: 1rem;
+  height: 1rem;
+  fill: var(--warm-white);
+}
+.location__marker--christiansted {
+  left: 18%;
+}
+.location__marker--villa {
+  left: 64%;
 }
 .location .section-heading {
   margin: 0 0 1.5rem;
@@ -1014,8 +1045,10 @@
   .location {
     grid-template-columns: 1fr;
   }
-  .location iframe {
-    min-height: 20rem;
+  .location__map,
+  .location__map iframe {
+    min-height: 22rem;
+    height: 22rem;
   }
   .policy-grid {
     gap: 0 1.5rem;

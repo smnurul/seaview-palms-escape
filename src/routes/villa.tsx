@@ -6,6 +6,7 @@ import {
   Coffee,
   CookingPot,
   Gamepad2,
+  MapPin,
   ParkingSquare,
   Speaker,
   Tv,
@@ -196,11 +197,21 @@ function VillaPage() {
               Book Your Stay <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <iframe
-            title="Map of Villa Madeleine and Christiansted on St. Croix"
-            loading="lazy"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-64.70%2C17.70%2C-64.54%2C17.80&amp;layer=mapnik&amp;marker=17.745929%2C-64.607007"
-          />
+          <div className="location__map">
+            <iframe
+              title="Map of Villa Madeleine and Christiansted on St. Croix"
+              loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-64.75%2C17.70%2C-64.54%2C17.80&amp;layer=mapnik"
+            />
+            <div className="location__marker location__marker--christiansted">
+              <MapPin aria-hidden="true" />
+              <span>Christiansted</span>
+            </div>
+            <div className="location__marker location__marker--villa">
+              <MapPin aria-hidden="true" />
+              <span>Villa Madeleine</span>
+            </div>
+          </div>
         </div>
       </section>
       <BookingBanner />
