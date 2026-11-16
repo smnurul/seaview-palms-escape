@@ -346,11 +346,10 @@ export function BookingCalendar() {
     void loadBeds24Widget()
       .then(() => {
         const widget = window.jQuery?.("#seaview-beds24-calendar");
-        const bookWidget = widget?.bookWidget;
-        if (!bookWidget) throw new Error("The booking calendar could not be initialized.");
+        if (!widget?.bookWidget) throw new Error("The booking calendar could not be initialized.");
 
         const styles = getComputedStyle(document.documentElement);
-        bookWidget({
+        widget.bookWidget({
           widgettype: "AvailabilityCalendar",
           widgetType: "AvailabilityCalendar",
           propid: "226844",
