@@ -293,13 +293,16 @@
 .booking-panel > p { margin: 0 0 1rem; font-size: .9rem; }
 .booking-panel .booking-search { padding: 0; }
 .booking-calendar { width: min(100% - 3rem, 68rem); min-height: 17rem; margin: 0 auto 3rem; border: 1px solid var(--border); background: var(--card); }
-.beds24-calendar { min-height: 1rem; }
-.beds24-calendar__month { min-height: 15rem; margin: .75rem 1rem; background: var(--card); }
+.beds24-calendar__month { min-height: 17rem; margin: .75rem 1rem; background: var(--card); }
 .beds24-calendar__month .book-widget { margin-inline: auto; }
 .beds24-calendar__month .book-widget-holder { max-width: 100%; }
-.beds24-calendar__month .book-calendar { width: min(100%, 66rem) !important; }
-.beds24-calendar__month .book-calendar table { width: 100%; border-collapse: collapse; }
-.beds24-calendar__month .book-calendar td, .beds24-calendar__month .book-calendar th { padding: .45rem; text-align: center; }
+.beds24-calendar__month .ui-datepicker-multi { width: 100% !important; }
+.beds24-calendar__month .ui-datepicker-group { width: 50% !important; }
+.beds24-calendar__month .ui-datepicker-calendar { width: 100%; border-collapse: collapse; }
+.beds24-calendar__month .ui-datepicker-calendar td, .beds24-calendar__month .ui-datepicker-calendar th { padding: .3rem; text-align: center; }
+.beds24-calendar__month .ui-datepicker-calendar a { display: block; padding: .35rem; border-radius: .15rem; color: var(--foreground); text-decoration: none; }
+.beds24-calendar__month .ui-datepicker-calendar .ui-state-active { background: var(--seaview-teal); color: var(--warm-white); }
+.booking-calendar__error { margin: 1.5rem; color: var(--seaview-teal); line-height: 1.6; }
 .cancellation-note { width: min(100% - 3rem, 68rem); margin: auto; padding: 1.5rem; background: var(--blue-gray); line-height: 1.7; }
 .cancellation-note h2 { margin: 0 0 .5rem; color: var(--seaview-teal); font-size: 1.4rem; }
 .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; padding-bottom: 5rem; }
@@ -334,7 +337,6 @@
   .location { grid-template-columns: 1fr; }
   .location iframe { min-height: 20rem; }
   .policy-grid { gap: 0 1.5rem; }
-  .booking-calendar { min-height: 19rem; }
   .beds24-calendar__month { min-height: 17rem; margin-inline: .6rem; }
 }
 
@@ -370,7 +372,7 @@
   .policy-grid { grid-template-columns: 1fr; }
   .booking-panel { padding: 1rem; }
   .booking-panel .booking-search { grid-template-columns: 1fr; }
-  .booking-calendar { width: calc(100% - 2rem); min-height: 19rem; }
+  .booking-calendar { width: calc(100% - 2rem); }
   .beds24-calendar__month { min-height: 17rem; margin-inline: .35rem; }
   .booking-calendar { margin-inline: auto; }
   .cancellation-note { width: calc(100% - 2rem); }

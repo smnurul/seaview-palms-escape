@@ -38,8 +38,8 @@ export function createBeds24BookingUrl(checkIn: string, checkOut: string, guestC
   const url = new URL(BEDS24_BOOKING_URL);
   url.searchParams.set("propid", BEDS24_PROPERTY_ID);
   url.searchParams.set("numdisplayed", "2");
-  url.searchParams.set("checkin_hide", checkIn);
-  url.searchParams.set("checkout_hide", normalizedCheckout);
+  url.searchParams.set("checkin", checkIn);
+  url.searchParams.set("checkout", normalizedCheckout);
   url.searchParams.set("numnight", String(nights));
   url.searchParams.set("numadult", String(normalizeGuestCount(guestCount)));
   return url.toString();

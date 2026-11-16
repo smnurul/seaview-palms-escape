@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Instagram, Mail, Menu, X } from "lucide-react";
 
@@ -16,6 +16,54 @@ const navigation = [
   { label: "Discover St. Croix", to: "/discover-st-croix" },
   { label: "Guest Policies", to: "/guest-policies" },
 ];
+
+type Beds24WidgetOptions = {
+  widgettype: "AvailabilityCalendar";
+  widgetType: "AvailabilityCalendar";
+  propid: string;
+  backgroundColor: string;
+  borderColor: string;
+  boxShadow: boolean;
+  defaultNumNight: string;
+  numMonth: string;
+  widgetLang: string;
+  width: string;
+  formAction: string;
+};
+
+type Beds24JQuery = ((selector: string) => { bookWidget?: (options: Beds24WidgetOptions) => void }) & { fn?: { bookWidget?: unknown } };
+
+declare global {
+  interface Window {
+    jQuery?: Beds24JQuery;
+  }
+}
+
+function loadExternalScript(src: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("The booking calendar could not be loaded."));
+    document.head.append(script);
+  });
+}
+
+let beds24WidgetReady: Promise<void> | undefined;
+
+function loadBeds24Widget(): Promise<void> {
+  if (!beds24WidgetReady) {
+    beds24WidgetReady = (async () => {
+      if (!window.jQuery) await loadExternalScript("https://code.jquery.com/jquery-3.7.1.min.js");
+      if (!window.jQuery?.fn?.bookWidget) await loadExternalScript("https://media.xmlcal.com/widget/1.00/js/bookWidget.min.js");
+    })().catch((error: unknown) => {
+      beds24WidgetReady = undefined;
+      throw error;
+    });
+  }
+  return beds24WidgetReady;
+}
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -150,5 +198,45 @@ export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string;
 }
 
 export function BookingCalendar() {
-  return <div className="booking-calendar"><div className="beds24-calendar" aria-label="Live Seaview Palms availability calendar" /><div className="beds24-calendar__month" /><script async src="https://media.xmlcal.com/widget/1.00/js/bookWidget.min.js" /></div>;
+  const [calendarError, setCalendarError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    void loadBeds24Widget()
+      .then(() => {
+        const widget = window.jQuery?.("#seaview-beds24-calendar");
+        const bookWidget = widget?.bookWidget;
+        if (!bookWidget) throw new Error("The booking calendar could not be initialized.");
+
+        const styles = getComputedStyle(document.documentElement);
+        bookWidget({
+          widgettype: "AvailabilityCalendar",
+          widgetType: "AvailabilityCalendar",
+          propid: "226844",
+          backgroundColor: styles.getPropertyValue("--warm-white").trim(),
+          borderColor: styles.getPropertyValue("--border").trim(),
+          boxShadow: false,
+          defaultNumNight: "5",
+          numMonth: "2",
+          widgetLang: "en",
+          width: "100%",
+          formAction: "https://beds24.com/booking.php",
+        });
+      })
+      .catch(() => {
+        if (active) setCalendarError("The live availability calendar is temporarily unavailable. Please use the date search above to check rates.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <div className="booking-calendar">
+      <div className="beds24-calendar__month" id="seaview-beds24-calendar" aria-label="Live Seaview Palms availability calendar" />
+      {calendarError && <p className="booking-calendar__error" role="status">{calendarError}</p>}
+    </div>
+  );
 }
