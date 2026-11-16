@@ -152,7 +152,3 @@ export function SectionHeading({ eyebrow, title, children }: { eyebrow?: string;
 export function BookingCalendar() {
   return <div className="booking-calendar"><iframe title="Seaview Palms live availability calendar" src="https://beds24.com/booking.php?propid=226844&amp;numdisplayed=2&amp;numnight=5&amp;numadult=2" loading="lazy" /></div>;
 }
-
-export function MiniDetails() {
-  return <div className="mini-details"><span><Users aria-hidden="true" /> Up to 4 guests</span><span><Check aria-hidden="true" /> 2 king suites</span><a href="#availability"><ArrowDown aria-hidden="true" /> Choose your dates</a></div>;
-}
