@@ -1,3 +1,5 @@
 - [x] Build the Seaview Palms home, villa, gallery, Discover St. Croix, booking, and guest policies pages from the supplied brief.
 - [x] Connect booking actions to the existing Seaview Palms Beds24 flow and use supplied approved photography/logo.
 - [x] Validate metadata, route behavior, preview errors, and responsive rendering.
+- [ ] Apply the 22 November front-page revisions only; hold all other pages. Photo #34 and all four exact feature icons are supplied; coral linen and cloud textures remain pending.
+- [ ] Recommend a free email-list service; connect it only after the owner chooses it and provides account access.

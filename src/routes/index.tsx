@@ -71,7 +71,7 @@ function HomePage() {
   return (
     <>
       <section className="hero" style={{ backgroundImage: `url("${heroImage.url}")` }}>
-        <SiteHeader overlay />
+        <SiteHeader overlay stickyHome />
         <div className="hero__content">
           <img className="hero__mark" src={logo.url} alt="Seaview Palms at Villa Madeleine" />
           <h1>Seaview Palms</h1>
@@ -117,7 +117,7 @@ function HomePage() {
             <span>Outdoor Living &amp; Dining</span>
           </div>
         </section>
-        <BookingBanner />
+        <BookingBanner homePage />
         <section className="retreat page-wrap">
           <SectionHeading eyebrow="Room to unwind" title="Your Private St. Croix Retreat" />
           <div className="retreat__grid">
@@ -154,27 +154,29 @@ function HomePage() {
             </Link>
           </div>
         </section>
-        <section className="reviews page-wrap" id="reviews">
-          <SectionHeading eyebrow="Shared with love" title="Kind Words from Our Guests" />
-          <div className="reviews__grid">
-            {reviews.map((review) => (
-              <article className="review-card" key={review.name}>
-                <div className="review-card__rating" aria-label={`${review.rating} guest rating`}>
-                  ★★★★★ <span>{review.rating}</span>
-                </div>
-                <blockquote>“{review.quote}”</blockquote>
-                <div className="review-card__byline">
-                  <strong>{review.name}</strong>
-                  <span>
-                    {review.platform} · {review.date}
-                  </span>
-                </div>
-              </article>
-            ))}
+        <section className="reviews" id="reviews">
+          <div className="page-wrap">
+            <SectionHeading eyebrow="Shared with love" title="Kind Words from Our Guests" />
+            <div className="reviews__grid">
+              {reviews.map((review) => (
+                <article className="review-card" key={review.name}>
+                  <div className="review-card__rating" aria-label={`${review.rating} guest rating`}>
+                    ★★★★★ <span>{review.rating}</span>
+                  </div>
+                  <blockquote>“{review.quote}”</blockquote>
+                  <div className="review-card__byline">
+                    <strong>{review.name}</strong>
+                    <span>
+                      {review.platform} · {review.date}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter homePage />
     </>
   );
 }

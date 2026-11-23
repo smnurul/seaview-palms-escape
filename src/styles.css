@@ -194,6 +194,16 @@
   background: transparent;
   color: var(--warm-white);
 }
+.site-header--home-sticky {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  transition: background-color 220ms ease;
+}
+.site-header--home-sticky.site-header--scrolled {
+  background: var(--muted-coral);
+  color: var(--warm-white);
+}
 .site-header__inner {
   width: min(100% - 3rem, 84rem);
   min-height: 6.75rem;
@@ -316,6 +326,9 @@
   color: var(--warm-white);
   padding: 4.5rem max(1.5rem, calc((100vw - 76rem) / 2)) 1.5rem;
 }
+.site-footer--home {
+  background: var(--muted-coral);
+}
 .site-footer__main {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -362,6 +375,24 @@
 .site-footer__copyright {
   padding-top: 0.5rem;
   font-size: 0.78rem;
+}
+.site-footer__legal--home {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  border-top: 1px solid color-mix(in oklab, var(--warm-white) 45%, transparent);
+  padding-top: 0.85rem;
+  text-align: center;
+}
+.site-footer__legal--home .site-footer__copyright {
+  padding-top: 0;
+}
+.site-footer__attribution {
+  font-size: 0.75rem;
+}
+.site-footer__attribution a {
+  color: inherit;
+  text-underline-offset: 0.2rem;
 }
 .eyebrow {
   display: inline-block;
@@ -563,6 +594,12 @@
   background: var(--seaview-teal);
   color: var(--warm-white);
 }
+.booking-banner--home {
+  background: var(--muted-coral);
+}
+.booking-banner--home .eyebrow {
+  color: var(--warm-white);
+}
 .booking-banner .eyebrow {
   color: var(--sea-glass);
 }
@@ -616,6 +653,11 @@
   width: 100%;
   aspect-ratio: 1.22;
   object-fit: cover;
+  transition: filter 240ms ease;
+}
+.photo-strip img:hover,
+.retreat__grid img:hover {
+  filter: saturate(1.06);
 }
 .discover-band {
   min-height: 22rem;
@@ -642,6 +684,7 @@
   color: var(--sea-glass);
 }
 .reviews {
+  background: var(--blue-gray);
   padding-block: 6rem;
 }
 .reviews__grid {
@@ -656,6 +699,13 @@
   padding: 1.5rem;
   border: 1px solid var(--border);
   background: var(--card);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease;
+}
+.review-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--seaview-teal);
 }
 .review-card__rating {
   color: var(--muted-coral);

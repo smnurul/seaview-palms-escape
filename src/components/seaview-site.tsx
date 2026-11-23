@@ -82,12 +82,31 @@ function loadBeds24Widget(): Promise<void> {
   return beds24WidgetReady;
 }
 
-export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+export function SiteHeader({
+  overlay = false,
+  stickyHome = false,
+}: {
+  overlay?: boolean;
+  stickyHome?: boolean;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!stickyHome) return;
+
+    const handleScroll = () => setHeaderScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [stickyHome]);
 
   return (
     <>
-      <header className={`site-header${overlay ? " site-header--overlay" : ""}`}>
+      <header
+        className={`site-header${overlay ? " site-header--overlay" : ""}${
+          stickyHome ? " site-header--home-sticky" : ""
+        }${headerScrolled ? " site-header--scrolled" : ""}`}
+      >
         <div className="site-header__inner">
           <Link to="/" className="site-header__logo" aria-label="Seaview Palms home">
             <img src={logo.url} alt="Seaview Palms at Villa Madeleine" />
@@ -159,9 +178,9 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ homePage = false }: { homePage?: boolean }) {
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer${homePage ? " site-footer--home" : ""}`}>
       <div className="site-footer__main">
         <Link to="/" className="site-footer__brand" aria-label="Seaview Palms home">
           <img src={logo.url} alt="Seaview Palms at Villa Madeleine" />
@@ -186,7 +205,21 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
-      <div className="site-footer__copyright">© 2026 CoolDigz, LLC. All rights reserved.</div>
+      <div className={`site-footer__legal${homePage ? " site-footer__legal--home" : ""}`}>
+        <div className="site-footer__copyright">
+          {homePage
+            ? "© 2026 Cool Digz, LLC. All Rights Reserved."
+            : "© 2026 CoolDigz, LLC. All rights reserved."}
+        </div>
+        {homePage && (
+          <div className="site-footer__attribution">
+            Icons by{" "}
+            <a href="https://icons8.com" target="_blank" rel="noreferrer">
+              Icons8
+            </a>
+          </div>
+        )}
+      </div>
     </footer>
   );
 }
@@ -291,9 +324,9 @@ export function BookingSearch({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function BookingBanner() {
+export function BookingBanner({ homePage = false }: { homePage?: boolean }) {
   return (
-    <section className="booking-banner">
+    <section className={`booking-banner${homePage ? " booking-banner--home" : ""}`}>
       <div className="booking-banner__copy">
         <span className="eyebrow">A better way to stay</span>
         <h2>Book Direct &amp; Save</h2>
