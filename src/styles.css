@@ -774,6 +774,75 @@
   margin: 0.65rem 0;
   line-height: 1.8;
 }
+.discover-booking {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+.discover-story + .discover-story {
+  margin-top: 5rem;
+}
+.discover-guide {
+  margin-top: 2rem;
+}
+.discover-guide__label {
+  display: table;
+  max-width: 100%;
+  margin: 0 0 1.35rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 0.25rem solid var(--seaview-teal);
+  background: var(--warm-white);
+  color: var(--seaview-teal);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.discover-guide__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+.discover-guide__item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.discover-guide__item h4 {
+  margin: 0 0 0.65rem;
+  color: var(--seaview-teal);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.discover-guide__item p {
+  margin: 0;
+  line-height: 1.75;
+}
+.discover-planner {
+  padding-block: 1rem 5rem;
+}
+.discover-planner__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.discover-planner__copy h2 {
+  margin: 0 0 1rem;
+  color: var(--seaview-teal);
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+}
+.discover-planner__copy p {
+  margin: 0.8rem 0;
+  line-height: 1.8;
+}
+.discover-planner__intro img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.discover-guide--travel {
+  margin-top: 3rem;
+}
 .amenities {
   background: var(--blue-gray);
   padding-block: 5rem;
@@ -1165,11 +1234,28 @@
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
+  .discover-story + .discover-story {
+    margin-top: 3.5rem;
+  }
   .story-row + .story-row {
     margin-top: 3rem;
   }
   .story-row--reverse img {
     order: 0;
+  }
+  .discover-guide__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .discover-planner {
+    padding-block: 1rem 3.5rem;
+  }
+  .discover-planner__intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .discover-planner__intro img {
+    aspect-ratio: 4 / 3;
   }
   .suite-pairs {
     grid-template-columns: 1fr;

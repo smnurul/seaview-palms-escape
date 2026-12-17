@@ -3,3 +3,4 @@
 - [x] Validate metadata, route behavior, preview errors, and responsive rendering.
 - [ ] Apply the 22 November front-page revisions only; hold all other pages. Photo #34 and all four exact feature icons are supplied; coral linen and cloud textures remain pending.
 - [ ] Recommend a free email-list service; connect it only after the owner chooses it and provides account access.
+- [ ] Refresh Discover St. Croix with owner-supplied travel recommendations, aerial photo, and booking links.
